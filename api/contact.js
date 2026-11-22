@@ -1,18 +1,23 @@
 /* global process */
-// Función serverless de Vercel (Node.js). La API key vive SOLO aquí, en variables de entorno.
+// Función serverless de Vercel (Node.js). Los secretos viven SOLO en variables de entorno.
 import { buildNotificationHtml, buildConfirmationHtml } from '../src/lib/emailTemplates.js'
 
 const BREVO_URL = 'https://api.brevo.com/v3/smtp/email'
-const NOTIFY_TO = process.env.CONTACT_TO || 'lcrisantosi7@gmail.com'
-const SENDER_EMAIL = process.env.CONTACT_SENDER || 'lcrisantosi7@gmail.com' // debe ser un remitente verificado en Brevo
+const TURNSTILE_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
+const NOTIFY_TO = process.env.CONTACT_TO
+const SENDER_EMAIL = process.env.CONTACT_SENDER // debe ser un remitente verificado en Brevo
 const SENDER_NAME = 'LC.dev'
+const IS_PROD = process.env.VERCEL_ENV === 'production'
 
 const MAX_LEN = 2000
 // Mantener sincronizado con TYPES de src/pages/Contact.jsx
 const PROJECT_TYPES = ['Oportunidad laboral', 'Backend & APIs', 'Full Stack', 'Visión por computadora', 'Otro']
 
-const DEFAULT_ORIGINS = ['https://luis-crisanto.vercel.app', 'http://localhost:5173', 'http://localhost:3000']
-// Dominios extra de otros sitios (opcional): variable ALLOWED_ORIGINS en Vercel, separados por coma
+const DEFAULT_ORIGINS = [
+    'https://luis-crisanto.vercel.app',
+    ...(IS_PROD ? [] : ['http://localhost:5173', 'http://localhost:3000']),
+]
+// Dominios extra (opcional): variable ALLOWED_ORIGINS en Vercel, separados por coma
 const ALLOWED_ORIGINS = [
     ...DEFAULT_ORIGINS,
     ...String(process.env.ALLOWED_ORIGINS ?? '')
@@ -50,7 +55,9 @@ const clean = (v, max = MAX_LEN) =>
 const isValidEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)
 
 const getIp = (req) =>
-    String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim() ||
+    String(req.headers['x-vercel-forwarded-for'] ?? req.headers['x-real-ip'] ?? req.headers['x-forwarded-for'] ?? '')
+        .split(',')[0]
+        .trim() ||
     req.socket?.remoteAddress ||
     'unknown'
 
@@ -66,6 +73,29 @@ function isAllowedOrigin(req) {
         return host !== '' && new URL(origin).host === host
     } catch {
         return false
+    }
+}
+
+// Cloudflare Turnstile: solo se exige si TURNSTILE_SECRET está configurada
+async function verifyTurnstile(token, ip) {
+    if (!token) return false
+    const ctrl = new AbortController()
+    const timer = setTimeout(() => ctrl.abort(), 5_000)
+    try {
+        const params = new URLSearchParams({ secret: process.env.TURNSTILE_SECRET, response: token })
+        if (ip && ip !== 'unknown') params.set('remoteip', ip)
+        const res = await fetch(TURNSTILE_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: params,
+            signal: ctrl.signal,
+        })
+        const data = await res.json()
+        return data.success === true
+    } catch {
+        return false
+    } finally {
+        clearTimeout(timer)
     }
 }
 
@@ -98,9 +128,9 @@ async function sendBrevo(apiKey, { to, subject, html, replyTo }) {
 export default async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store')
 
-    // Chequeo de salud: abre /api/contact en el navegador
+    // Chequeo de salud (sin datos internos)
     if (req.method === 'GET') {
-        return res.status(200).json({ ok: true, service: 'contact', configured: Boolean(process.env.BREVO_API_KEY) })
+        return res.status(200).json({ ok: true })
     }
 
     if (req.method !== 'POST') {
@@ -114,8 +144,13 @@ export default async function handler(req, res) {
     }
 
     const apiKey = process.env.BREVO_API_KEY
-    if (!apiKey) {
-        console.error('[contact] Falta la variable BREVO_API_KEY')
+    if (!apiKey || !NOTIFY_TO || !SENDER_EMAIL) {
+        const missing = [
+            !apiKey && 'BREVO_API_KEY',
+            !NOTIFY_TO && 'CONTACT_TO',
+            !SENDER_EMAIL && 'CONTACT_SENDER',
+        ].filter(Boolean)
+        console.error('[contact] Faltan variables de entorno:', missing.join(', '))
         return fail(res, 500, 'config', 'El servicio de correo no está configurado.')
     }
 
@@ -146,9 +181,16 @@ export default async function handler(req, res) {
     if (!isValidEmail(email)) return fail(res, 400, 'email', 'El correo no parece válido.')
     if (message.length < 10) return fail(res, 400, 'message', 'Cuéntame un poco más en el mensaje.')
 
+    const ip = getIp(req)
+
+    // Captcha (solo si está configurado)
+    if (process.env.TURNSTILE_SECRET && !(await verifyTurnstile(String(body.token ?? ''), ip))) {
+        return fail(res, 400, 'captcha', 'No se pudo verificar que eres humano.')
+    }
+
     // Límites
     if (hits.size > 5000) hits.clear()
-    if (isLimited(`ip:${getIp(req)}`, MAX_PER_IP) || isLimited(`em:${email.toLowerCase()}`, MAX_PER_EMAIL)) {
+    if (isLimited(`ip:${ip}`, MAX_PER_IP) || isLimited(`em:${email.toLowerCase()}`, MAX_PER_EMAIL)) {
         res.setHeader('Retry-After', String(WINDOW_MS / 1000))
         return fail(res, 429, 'rate_limited', 'Demasiados mensajes seguidos. Intenta de nuevo en unos minutos.')
     }
@@ -168,12 +210,12 @@ export default async function handler(req, res) {
         return fail(res, 502, 'send_failed', 'No se pudo enviar el mensaje. Intenta de nuevo en unos minutos.')
     }
 
-    // 2) Confirmación para el visitante. Su resultado se comunica al formulario.
+    // 2) Confirmación para el visitante (asunto fijo: no incluye texto controlado por el visitante)
     let confirmationSent = true
     try {
         await sendBrevo(apiKey, {
             to: email,
-            subject: `¡Gracias por escribirme, ${name}! — LC.dev`,
+            subject: 'Gracias por escribirme — LC.dev',
             html: buildConfirmationHtml(name),
         })
     } catch (err) {

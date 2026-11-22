@@ -5,10 +5,11 @@ import PageHero from '../components/PageHero'
 import Portrait from '../components/ui/Portrait'
 import useReveal from '../hooks/useReveal'
 import { links } from '../data/links'
+import LocalTime from '../components/LocalTime'
 
 const ENDPOINT = '/api/contact'
 const MAX_LEN = 2000
-const COOLDOWN_KEY = 'lux-contact-last'
+const COOLDOWN_KEY = 'contact-last-sent'
 const COOLDOWN_MS = 60_000
 
 // Los valores deben coincidir con PROJECT_TYPES de api/contact.js
@@ -44,26 +45,6 @@ async function sendMessage(payload) {
         code: data?.code ?? (data ? 'send_failed' : 'unavailable'),
         status: res.status,
     })
-}
-
-function LocalTime() {
-    const { i18n } = useTranslation()
-    const locale = i18n.resolvedLanguage === 'en' ? 'en-US' : 'es-PE'
-    const [now, setNow] = useState(() => new Date())
-
-    useEffect(() => {
-        const id = setInterval(() => setNow(new Date()), 30_000)
-        return () => clearInterval(id)
-    }, [])
-
-    const text = new Intl.DateTimeFormat(locale, {
-        timeZone: 'America/Lima',
-        hour: '2-digit',
-        minute: '2-digit',
-        hourCycle: 'h23',
-    }).format(now)
-
-    return <span className="tabular-nums">{text}</span>
 }
 
 function CopyEmail() {
@@ -311,8 +292,8 @@ export default function Contact() {
                                             disabled={loading}
                                             onClick={() => setType(type === item.value ? '' : item.value)}
                                             className={`contact-choice rounded-full px-4 py-2 text-sm ring-1 ${type === item.value
-                                                    ? 'bg-flame-500 text-navy-950 ring-flame-500'
-                                                    : 'text-cream-100/80 ring-white/15 hover:ring-white/40'
+                                                ? 'bg-flame-500 text-navy-950 ring-flame-500'
+                                                : 'text-cream-100/80 ring-white/15 hover:ring-white/40'
                                                 }`}
                                         >
                                             {t(`contact.types.${item.key}`)}

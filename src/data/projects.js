@@ -62,28 +62,4 @@ export const projects = [
         repoUrl: 'https://github.com/lcrisantosi7-cris/plantmilk',
         deployUrl: 'https://plantmilk.lovable.app',
     },
-    {
-        slug: 'winterbeauty',
-        hidden: true, // oculto hasta tener datos reales
-        name: 'WinterBeauty',
-        year: null,
-        tier: 'secondary',
-        status: STATUS.IN_DEVELOPMENT,
-        caseStudy: false,
-        stack: [],
-        repoUrl: null,
-        deployUrl: null,
-    },
-    {
-        slug: 'nexusiq',
-        hidden: true, // oculto hasta tener datos reales
-        name: 'NexusIQ',
-        year: null,
-        tier: 'secondary',
-        status: STATUS.IN_DEVELOPMENT,
-        caseStudy: false,
-        stack: [],
-        repoUrl: null,
-        deployUrl: null,
-    },
 ]

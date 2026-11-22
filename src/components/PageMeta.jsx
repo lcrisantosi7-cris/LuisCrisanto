@@ -25,7 +25,7 @@ function upsertCanonical(href) {
     element.href = href
 }
 
-export default function PageMeta({ title, description, type = 'website' }) {
+export default function PageMeta({ title, description, type = 'website', noindex = false }) {
     const { t, i18n } = useTranslation()
     const { pathname } = useLocation()
     const language = i18n.resolvedLanguage === 'en' ? 'en' : 'es'
@@ -38,7 +38,7 @@ export default function PageMeta({ title, description, type = 'website' }) {
         document.title = fullTitle
         upsertMeta('name', 'description', fullDescription)
         upsertMeta('name', 'author', 'Luis Ángel Crisanto Silupú')
-        upsertMeta('name', 'robots', 'index, follow, max-image-preview:large')
+        upsertMeta('name', 'robots', noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large')
         upsertMeta('property', 'og:type', type)
         upsertMeta('property', 'og:site_name', 'Luis Crisanto | Portafolio')
         upsertMeta('property', 'og:locale', language === 'en' ? 'en_US' : 'es_PE')
@@ -69,7 +69,7 @@ export default function PageMeta({ title, description, type = 'website' }) {
             isPartOf: { '@type': 'WebSite', name: 'Luis Crisanto | Portafolio', url: SITE },
             about: { '@id': PERSON_ID },
         })
-    }, [canonical, fullDescription, fullTitle, language, type])
+    }, [canonical, fullDescription, fullTitle, language, noindex, type])
 
     return null
 }

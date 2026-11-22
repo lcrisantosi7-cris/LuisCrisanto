@@ -7,7 +7,7 @@ export default function NotFound() {
 
     return (
         <section className="mx-auto flex min-h-svh max-w-5xl flex-col items-start justify-center px-6">
-            <PageMeta title={t('pages.notFound.title')} />
+            <PageMeta title={t('pages.notFound.title')} noindex />
             <p
                 aria-hidden="true"
                 className="font-display text-[length:clamp(6rem,22vw,16rem)] font-extrabold leading-none tracking-[-0.04em] text-flame-gradient"

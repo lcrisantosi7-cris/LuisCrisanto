@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image
 
 SRC = Path(r"D:\portafolio-final\public\assets\images\luis-cutout.png")
-DST = SRC.with_suffix(".webp")
+SRC = Path(__file__).resolve().parent.parent / "public" / "assets" / "images" / "luis-cutout.png"
 MAX_H = 1600
 THRESHOLD = 14
 
