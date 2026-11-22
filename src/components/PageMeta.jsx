@@ -37,7 +37,7 @@ export default function PageMeta({ title, description, type = 'website', noindex
         document.documentElement.lang = language
         document.title = fullTitle
         upsertMeta('name', 'description', fullDescription)
-        upsertMeta('name', 'author', 'Luis Ángel Crisanto Silupú')
+        upsertMeta('name', 'author', 'Luis Angel Crisanto Silupú')
         upsertMeta('name', 'robots', noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large')
         upsertMeta('property', 'og:type', type)
         upsertMeta('property', 'og:site_name', 'Luis Crisanto | Portafolio')

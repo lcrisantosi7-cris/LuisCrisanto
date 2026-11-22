@@ -1,7 +1,7 @@
 {
     "meta": {
-        "title": "Luis Ángel Crisanto Silupú | Ingeniería de Sistemas y Full Stack",
-        "description": "Portafolio de Luis Ángel Crisanto Silupú, estudiante de Ingeniería de Sistemas en la UCV y desarrollador Full Stack en Perú. Proyectos de software con React, TypeScript, Python, PHP, bases de datos y visión por computadora."
+        "title": "Luis Angel Crisanto Silupú | Ingeniería de Sistemas y Full Stack",
+        "description": "Portafolio de Luis Angel Crisanto Silupú, estudiante de Ingeniería de Sistemas en la UCV y desarrollador Full Stack en Perú. Proyectos de software con React, TypeScript, Python, PHP, bases de datos y visión por computadora."
     },
     "a11y": {
         "skip": "Saltar al contenido"
@@ -29,7 +29,7 @@
     },
     "hero": {
         "eyebrow": "Full Stack Developer · Perú",
-        "tagline": "Soy Luis Ángel Crisanto Silupú, estudiante de Ingeniería de Sistemas en la UCV y desarrollador Full Stack. Construyo soluciones web, APIs y sistemas orientados a datos; también exploro visión por computadora y cloud.",
+        "tagline": "Soy Luis Angel Crisanto Silupú, estudiante de Ingeniería de Sistemas en la UCV y desarrollador Full Stack. Construyo soluciones web, APIs y sistemas orientados a datos; también exploro visión por computadora y cloud.",
         "ctaProject": "Ver RetailVision",
         "ctaAbout": "Conóceme",
         "scroll": "Explora",

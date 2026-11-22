@@ -1,6 +1,6 @@
 # Luis Crisanto — Portfolio
 
-Portafolio profesional de **Luis Ángel Crisanto Silupú**, estudiante de Ingeniería de Sistemas en la Universidad César Vallejo (UCV) y desarrollador Full Stack en Perú.
+Portafolio profesional de **Luis Angel Crisanto Silupú**, estudiante de Ingeniería de Sistemas en la Universidad César Vallejo (UCV) y desarrollador Full Stack en Perú.
 
 - **Sitio en producción:** https://luis-crisanto.vercel.app/
 - **Repositorio:** https://github.com/lcrisantosi7-cris/LuisCrisanto
