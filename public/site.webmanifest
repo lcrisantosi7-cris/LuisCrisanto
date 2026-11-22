@@ -1,0 +1,24 @@
+{
+  "name": "Luis Crisanto | Portafolio",
+  "short_name": "Luis Crisanto",
+  "description": "Portafolio profesional de Luis Angel Crisanto Silupú, desarrollador Full Stack en Perú.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#040a16",
+  "theme_color": "#040a16",
+  "lang": "es-PE",
+  "icons": [
+    {
+      "src": "/assets/logos/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
