@@ -5,7 +5,7 @@ export default function useRevealEach(scope, { selector = '[data-reveal]', start
         () => {
             const mm = gsap.matchMedia(scope.current)
 
-            mm.add('(prefers-reduced-motion: no-preference)', () => {
+            mm.add('(prefers-reduced-motion: no-preference) and (pointer: fine)', () => {
                 gsap.utils.toArray(selector, scope.current).forEach((el) => {
                     gsap.from(el, {
                         opacity: 0,

@@ -9,7 +9,7 @@ export default function PageHero({ eyebrow, title, children }) {
         () => {
             const mm = gsap.matchMedia(root.current)
 
-            mm.add('(prefers-reduced-motion: no-preference)', () => {
+            mm.add('(prefers-reduced-motion: no-preference) and (pointer: fine)', () => {
                 gsap.from('[data-line]', { yPercent: 110, duration: 1, ease: 'power4.out', stagger: 0.1, delay: 0.15 })
                 gsap.from('[data-fade]', { opacity: 0, y: 16, duration: 0.8, ease: 'power3.out', stagger: 0.1, delay: 0.45 })
                 gsap.to('[data-planet]', {

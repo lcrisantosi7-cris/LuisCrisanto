@@ -71,8 +71,36 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/).*)",
+      "source": "/",
       "destination": "/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/projects",
+      "destination": "/projects/index.html"
+    },
+    {
+      "source": "/projects/retailvision",
+      "destination": "/projects/retailvision/index.html"
+    },
+    {
+      "source": "/projects/alfapet",
+      "destination": "/projects/alfapet/index.html"
+    },
+    {
+      "source": "/projects/educore",
+      "destination": "/projects/educore/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/cv",
+      "destination": "/cv/index.html"
     }
   ]
 }

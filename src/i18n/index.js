@@ -52,7 +52,7 @@ i18n.use(initReactI18next).init({
 })
 
 function syncLanguage(lng) {
-  document.documentElement.lang = lng
+  if (typeof document !== 'undefined') document.documentElement.lang = lng
   writeStored(lng)
 }
 

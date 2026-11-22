@@ -15,7 +15,7 @@ export default function ContactCta() {
         () => {
             const mm = gsap.matchMedia(root.current)
 
-            mm.add('(prefers-reduced-motion: no-preference)', () => {
+            mm.add('(prefers-reduced-motion: no-preference) and (pointer: fine)', () => {
                 gsap.from('[data-rocket]', {
                     x: -140,
                     y: 140,

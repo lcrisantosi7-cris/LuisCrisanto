@@ -22,7 +22,7 @@ export default function StarProject() {
         () => {
             const mm = gsap.matchMedia(root.current)
 
-            mm.add('(prefers-reduced-motion: no-preference)', () => {
+            mm.add('(prefers-reduced-motion: no-preference) and (pointer: fine)', () => {
                 gsap.from('[data-star-planet]', {
                     scale: 0.82,
                     opacity: 0,

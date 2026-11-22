@@ -5,7 +5,7 @@ export default function useReveal(scope, { selector = '[data-reveal]', start = '
         () => {
             const mm = gsap.matchMedia(scope.current)
 
-            mm.add('(prefers-reduced-motion: no-preference)', () => {
+            mm.add('(prefers-reduced-motion: no-preference) and (pointer: fine)', () => {
                 const scrollTrigger = { trigger: scope.current, start }
 
                 // Títulos: se descubren como una máscara que sube

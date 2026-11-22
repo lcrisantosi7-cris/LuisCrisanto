@@ -24,7 +24,7 @@ export default function Hero() {
         () => {
             const mm = gsap.matchMedia(root.current)
 
-            mm.add('(prefers-reduced-motion: no-preference)', () => {
+            mm.add('(prefers-reduced-motion: no-preference) and (pointer: fine)', () => {
                 // Intro (≈2 s, se salta con clic o tecla)
                 const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
                 intro

@@ -56,7 +56,7 @@ export default function SkillsConstellation() {
         () => {
             const mm = gsap.matchMedia(root.current)
 
-            mm.add('(prefers-reduced-motion: no-preference)', () => {
+            mm.add('(prefers-reduced-motion: no-preference) and (pointer: fine)', () => {
                 const st = { trigger: root.current, start: 'top 70%', once: true }
                 gsap.fromTo(
                     '[data-ring-draw]',
